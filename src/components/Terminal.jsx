@@ -2,6 +2,36 @@ import React, { useEffect, useState, useRef } from 'react'
 import styles from '../styles/Terminal.module.css'
 import { runAIQuery, isTwistedQuestion, isWithinScope } from '../services/aiTerminalService'
 
+const terminalLinkTargets = {
+  "https://github.com/SuryaTejaDevi/NetMoat": "https://github.com/SuryaTejaDevi/NetMoat",
+  "https://github.com/SuryaTejaDevi/SecureFlow": "https://github.com/SuryaTejaDevi/SecureFlow",
+  "github.com/SuryaTejaDevi": "https://github.com/SuryaTejaDevi",
+  "linkedin/suryatejadevi": "https://www.linkedin.com/in/suryatejadevi",
+  "x.com/SuryaTeja_24": "https://x.com/SuryaTeja_24",
+  "devisuryateja823@gmail.com": "mailto:devisuryateja823@gmail.com"
+}
+
+const renderTerminalLine = (line) => {
+  const linkPattern = /(https:\/\/github\.com\/SuryaTejaDevi\/(?:NetMoat|SecureFlow)|github\.com\/SuryaTejaDevi|linkedin\/suryatejadevi|x\.com\/SuryaTeja_24|devisuryateja823@gmail\.com)/g
+
+  return line.split(linkPattern).map((part, index) => {
+    const href = terminalLinkTargets[part]
+    if (!href) return part
+
+    return (
+      <a
+        key={index}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{ color: '#00d4ff', textDecoration: 'underline', cursor: 'pointer' }}
+      >
+        {part}
+      </a>
+    )
+  })
+}
+
 const Terminal = () => {
   const [input, setInput] = useState('')
   const [output, setOutput] = useState([])
@@ -40,85 +70,124 @@ sudo        - Special access command
 clear       - Clear the terminal
 
 Type any command to continue...`,
-    about: `Hi, I'm Surya Teja Devi, a Developer & Cybersecurity Enthusiast.  
+    about: `Hi, I'm Surya Teja Devi, a Computer Science graduate focused on DevOps, DevSecOps and Cybersecurity.
 
-I specialize in:  
-• Full-Stack Development (Java, React, Node.js)  
-• Cybersecurity & Bug Bounty Hunting  
-• Cloud Infrastructure & Automation  
-• AI/ML Applications in Security  
+I am interested in building secure CI/CD pipelines, automating infrastructure, containerization, monitoring and application security.
 
-I'm passionate about building secure, scalable systems and solving real-world problems through technology.`,
+My technical interests include:
+• DevOps Engineering
+• DevSecOps Automation
+• CI/CD Pipeline Security
+• Linux Administration
+• Infrastructure as Code
+• Docker and Containerization
+• Cloud Infrastructure
+• Security Monitoring
+• Application Security`,
 
-    projects: `Recent Projects:  
+    projects: `Recent Projects:
 
-• NetMoat – Automated Network & Security Monitoring Tool built to analyze traffic patterns, detect anomalies, and identify potential security threats in real time.
-• AI-Powered Ambulance Traffic System – Built with OpenCV & TensorFlow to detect ambulances and optimize traffic signals.  
-• CyberRecon – Automated reconnaissance & dorking tool for bug bounty hunters with stylized reporting.  
-• Automated Cyber Threat Detection – Hybrid OSSEC + Isolation Forest ML system for enterprise threat monitoring.  
-• Tractor Rental Platform – End-to-end rental solution with authentication, booking, and real-time tracking using Flutter & Firebase.  
-  
+1. NetMoat – Wi-Fi Security Monitoring Platform with DevSecOps Pipeline
+  Description: A Wi-Fi security monitoring platform that identifies suspicious and rogue wireless networks, detects potential Evil Twin attacks and provides security monitoring.
+  Technology Stack: Node.js, Express.js, React, TypeScript, Docker, Docker Compose, Nginx, Prometheus, Grafana, GitHub Actions, Gitleaks, Semgrep, Trivy.
+  Key Features:
+  • Wi-Fi network scanning.
+  • Rogue access point detection.
+  • Evil Twin detection.
+  • Security classification and alerts.
+  • Prometheus metrics collection.
+  • Grafana dashboards.
+  • Automated CI security scanning.
+  • Container vulnerability scanning.
+  GitHub: https://github.com/SuryaTejaDevi/NetMoat
+
+2. Secure CI/CD Pipeline – DevSecOps Automation
+  Description: A security-focused CI/CD pipeline integrating automated security testing, container scanning, infrastructure security checks, SBOM generation and deployment automation.
+  Technology Stack: Git, GitHub Actions, Docker, Terraform, Floci, Gitleaks, Semgrep, Trivy, npm audit, SBOM, CI/CD.
+  Key Features:
+  • Automated CI/CD workflows.
+  • Secret detection using Gitleaks.
+  • Static application security testing using Semgrep.
+  • Dependency vulnerability scanning.
+  • Docker image vulnerability scanning using Trivy.
+  • Terraform security validation.
+  • Security gates to block vulnerable builds.
+  • SBOM generation.
+  • Deployment automation using Floci.
+  • Local cloud simulation using Floci.
+  GitHub: https://github.com/SuryaTejaDevi/SecureFlow
 
 Each project highlights my focus on innovation, security, and scalability.
 
 want to check out..? GitHub: github.com/SuryaTejaDevi`,
 
-    skills: `Technical Skills:  
+    skills: `Technical Skills:
 
-Languages:  
-• Java, JavaScript, Python, C++  
+A. DevOps:
+• Linux, Bash, Git, GitHub Actions, Docker, Docker Compose, Jenkins, Ansible, Terraform ,Kubernetes
 
-Frameworks & Technologies:  
-• React.js, Node.js, Express  
-• Tailwind CSS, Material UI  
-• Firebase, MySQL, MongoDB  
+B. DevSecOps & Application Security:
+• CI/CD Security, Gitleaks, Semgrep, Trivy, Static Application Security Testing (SAST), Dependency Vulnerability Scanning, Container Security, Software Bill of Materials (SBOM), OWASP, Vulnerability Assessment and Penetration Testing, Burp Suite, Nmap, Wireshark, OSSEC, Recon & Google/GitHub Dorking
 
-Cybersecurity Tools:  
-• Burp Suite, Nmap, Wireshark, OSSEC  
-• Recon & Dorking (Google, GitHub)  
-• Vulnerability Assessment & Penetration Testing`,
+C. Cloud & Infrastructure:
+• AWS Fundamentals, Floci, Infrastructure as Code (IaC)
+
+D. Monitoring & Observability:
+• Prometheus, Grafana
+
+E. Programming Languages:
+• Java, JavaScript, Python, C++
+
+F. Development Technologies:
+• React.js, Node.js, Express.js, TypeScript, Tailwind CSS, Firebase, MySQL, MongoDB, Material UI
+
+Additional Areas of Interest:
+• Full-Stack Development, Cybersecurity & Bug Bounty, Cloud Infrastructure & Automation, AI/ML for Security, Threat Detection, Secure System Design`,
 
     experience: `Professional Experience:  
 
-Cybersecurity Intern – AICTE Palo Alto Networks (Jul 2024 – Sep 2024)  
-• Hands-on with firewalls, IDS/IPS, and security policies.  
-• Implemented real-world security best practices.  
-• Learned cloud security, threat intelligence, and ethical hacking.  
+No formal professional employment experience listed.
 
-Projects (2024–2025)  
-• Built AI-powered security & full-stack systems.  
-• Focused on bridging development with cybersecurity principles.`,
+DevOps & DevSecOps Projects:
+• NetMoat – Wi-Fi Security Monitoring Platform.
+• Secure CI/CD Pipeline – DevSecOps Automation.`,
 
     education: `Educational Background:  
 
-🎓 Bachelor of Engineering in Computer Science – CMR College of Engineering & Technology (2021–2025)  
+🎓 Bachelor of Technology (B.Tech) in Computer Science and Engineering (Cyber Security) – CMR College of Engineering & Technology (2022–2026).
 
-📚 Continuous Learning:  
-• Bug Bounty Hunting & Pentesting  
-• Java Full-Stack Development  
-• Cloud Security & AI/ML in Cybersecurity`,
+📚 Continuous Learning:
+• DevOps and DevSecOps Engineering
+• Linux and System Administration
+• Cloud Infrastructure and Automation
+• Infrastructure as Code
+• CI/CD Pipeline Security`,
 
-    certifications: `Certifications:  
+    certifications: `Certifications:
 
-🏆 AICTE – Palo Alto Networks Cybersecurity Virtual Internship  
-🏆 Ethical Hacking & Penetration Testing (self-learning)  `,
+🏆 Linux Training / Certification – Ashok IT Technologies
+• Completed Linux training at Ashok IT Technologies.
+• Gained practical knowledge of Linux commands and system administration.
+• Learned file and directory management, permissions, users, processes and shell operations.`,
 
     leadership: `Leadership & Community:
 
 🎯 Department Coordinator – Azura Event, CMRCET (2025)
 • Organized & coordinated student activities.
 
-🟢 GFG Campus Mantri – GeeksforGeeks, CMRCET (2024–Present)
-• Served as campus ambassador, organizing coding events and technical sessions.
-• Encouraged DSA, competitive programming, and placement-oriented preparation.
+🟢 GFG Campus Mantri – GeeksforGeeks, CMRCET (2024–2026)
+• Represented GeeksforGeeks at the campus level.
+• Supported technical events and student engagement.
+• Encouraged coding practice, DSA learning and competitive programming.
 
-👥 Student Council Member – CMR College of Engineering (2022–Present)
-• Led technical workshops & hackathons with 200+ participants.
-• Represented students in academic decision-making.
+👥 Student Council Member – CMR College of Engineering (2022–2026)
+• Participated in student coordination and campus activities.
+• Supported technical workshops and student engagement initiatives.
+• Contributed to communication between students and college administration.
 
 🌍 Community Involvement:
-• Contributor to security awareness initiatives.
-• Active in bug bounty & open-source communities.`,
+• Participated in cybersecurity awareness initiatives.
+• Continued learning through technical communities and practical security research.`,
 
     contact: `📬 Get In Touch:
 
@@ -129,7 +198,7 @@ Twitter (X): x.com/SuryaTeja_24
 
 Feel free to reach out for collaborations, security consulting, or tech discussions!`,
 
-    sudo: `Hi👋, I'm  Surya Teja Devi, a Software & Cyber Security Engineer.`
+    sudo: `Hi👋, I'm  Surya Teja Devi, a DevOps,DevSecOps & Cyber Security Engineer.`
 
   }
 
@@ -157,51 +226,12 @@ Feel free to reach out for collaborations, security consulting, or tech discussi
     }, 20)
   }
 
-  // Helper function to convert contact links to clickable format
-  const convertContactLinks = (text) => {
-    if (!text) return text
-
-    // Convert email - opens mail client
-    text = text.replace(
-      /devisuryateja823@gmail\.com/g,
-      '<a href="mailto:devisuryateja823@gmail.com" target="_blank" rel="noopener noreferrer" style="color: #00d4ff; text-decoration: underline; cursor: pointer;">devisuryateja823@gmail.com</a>'
-    )
-
-    // Convert LinkedIn - friendly label linking to full URL
-    text = text.replace(
-      /linkedin\/suryatejadevi/g,
-      '<a href="https://www.linkedin.com/in/suryatejadevi" target="_blank" rel="noopener noreferrer" style="color: #00d4ff; text-decoration: underline; cursor: pointer;">linkedin/suryatejadevi</a>'
-    )
-
-    // Convert GitHub - friendly label linking to full URL
-    text = text.replace(
-      /github\.com\/SuryaTejaDevi/g,
-      '<a href="https://github.com/SuryaTejaDevi" target="_blank" rel="noopener noreferrer" style="color: #00d4ff; text-decoration: underline; cursor: pointer;">github.com/SuryaTejaDevi</a>'
-    )
-
-    // Convert Twitter (X) - friendly label linking to full URL
-    text = text.replace(
-      /x\.com\/SuryaTeja_24/g,
-      '<a href="https://x.com/SuryaTeja_24" target="_blank" rel="noopener noreferrer" style="color: #00d4ff; text-decoration: underline; cursor: pointer;">x.com/SuryaTeja_24</a>'
-    )
-
-    return text
-  }
-
   // Print command and response
   const printCommandWithResponse = (cmd, response) => {
     setOutput((prev) => [...prev, `${prompt}${cmd}`])
     if (response) {
       setOutput((prev) => [...prev, ""])
-      typeEffect(response, () => {
-        setOutput((prev) => {
-          const newOutput = [...prev]
-          // Apply link conversion only to the last typed line to prevent recursive wrapping
-          const lastIndex = newOutput.length - 1
-          newOutput[lastIndex] = convertContactLinks(newOutput[lastIndex])
-          return [...newOutput, " "]
-        })
-      })
+      typeEffect(response, () => setOutput((prev) => [...prev, " "]))
     }
   }
 
@@ -360,14 +390,7 @@ Feel free to reach out for collaborations, security consulting, or tech discussi
         // Show the corrected command's response
         setTimeout(() => {
           setOutput((prev) => [...prev, ""])
-          typeEffect(response, () => {
-            setOutput((prev) => {
-              const newOutput = [...prev]
-              const lastIndex = newOutput.length - 1
-              newOutput[lastIndex] = convertContactLinks(newOutput[lastIndex])
-              return [...newOutput, " "]
-            })
-          })
+          typeEffect(response, () => setOutput((prev) => [...prev, " "]))
 
           setLoadingState(null)
           setFailedAttempts(0)
@@ -412,26 +435,12 @@ Feel free to reach out for collaborations, security consulting, or tech discussi
           setOutput((prev) => [...prev, ""])
           typeEffect(
             `I can only provide information about Surya Teja Devi from his portfolio.`,
-            () => {
-              setOutput((prev) => {
-                const newOutput = [...prev]
-                const lastIndex = newOutput.length - 1
-                newOutput[lastIndex] = convertContactLinks(newOutput[lastIndex])
-                return [...newOutput, " "]
-              })
-            }
+            () => setOutput((prev) => [...prev, " "])
           )
         } else {
           // Show the AI response with typing effect
           setOutput((prev) => [...prev, ""])
-          typeEffect(aiResponse, () => {
-            setOutput((prev) => {
-              const newOutput = [...prev]
-              const lastIndex = newOutput.length - 1
-              newOutput[lastIndex] = convertContactLinks(newOutput[lastIndex])
-              return [...newOutput, " "]
-            })
-          })
+          typeEffect(aiResponse, () => setOutput((prev) => [...prev, " "]))
         }
 
         setLoadingState(null)
@@ -487,7 +496,7 @@ Feel free to reach out for collaborations, security consulting, or tech discussi
   useEffect(() => {
     setOutput([`${prompt}welcome`, ""])
     typeEffect(
-      "Hi, I'm Surya Teja Devi, a Developer & Cyber Security Professional.\n\nWelcome to my interactive portfolio terminal!\nType 'help' to see available commands."
+      "Hi, I'm Surya Teja Devi, a DevOps & DevSecOps Enthusiast.\n\nWelcome to my interactive portfolio terminal!\nType 'help' to see available commands."
     )
   }, [])
 
@@ -575,7 +584,8 @@ Feel free to reach out for collaborations, security consulting, or tech discussi
           }
 
           return (
-            <div key={index} className={`${styles.line} ${styles.output_text}`} dangerouslySetInnerHTML={{ __html: line }}>
+            <div key={index} className={`${styles.line} ${styles.output_text}`}>
+              {renderTerminalLine(line)}
             </div>
           )
         })}

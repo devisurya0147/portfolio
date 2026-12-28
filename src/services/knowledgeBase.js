@@ -11,28 +11,66 @@ export const knowledgeBase = {
       "Software Engineer",
       "Cybersecurity Enthusiast",
       "Cyber Security Professional",
-      "Bug Bounty Hunter",
       "Full-Stack Developer",
       "AI/ML Security Enthusiast"
     ],
-    summary: "A security-focused professional passionate about solving real-world problems through technology, with interests in AI, automation, and secure system design. Active in leadership and community roles."
+    summary: "I am interested in building secure CI/CD pipelines, automating infrastructure, containerization, monitoring and application security.",
+    technicalInterests: [
+      "DevOps Engineering",
+      "DevSecOps Automation",
+      "CI/CD Pipeline Security",
+      "Linux Administration",
+      "Infrastructure as Code",
+      "Docker and Containerization",
+      "Cloud Infrastructure",
+      "Security Monitoring",
+      "Application Security"
+    ]
   },
 
   skills: {
     languages: ["Java", "JavaScript", "Python", "C++"],
-    frameworks: ["React.js", "Node.js", "Express", "Tailwind CSS", "Material UI"],
+    frameworks: ["React.js", "Node.js", "Express.js", "TypeScript", "Tailwind CSS", "Material UI"],
     databases: ["Firebase", "MySQL", "MongoDB"],
     cybersecurity: [
       "Burp Suite",
       "Nmap",
       "Wireshark",
       "OSSEC",
-      "Recon & Google/GitHub Dorking",
-      "VAPT (Vulnerability Assessment & Penetration Testing)"
+      "Recon & Google/GitHub Dorking"
+    ],
+    devops: [
+      "Linux",
+      "Bash",
+      "Git",
+      "GitHub Actions",
+      "Docker",
+      "Docker Compose",
+      "Jenkins",
+      "Ansible",
+      "Terraform"
+    ],
+    cloudInfrastructure: [
+      "AWS Fundamentals",
+      "Floci",
+      "Infrastructure as Code"
+    ],
+    monitoring: ["Prometheus", "Grafana"],
+    devSecOps: [
+      "CI/CD Security",
+      "Gitleaks",
+      "Semgrep",
+      "Trivy",
+      "SAST",
+      "Dependency Scanning",
+      "Container Security",
+      "SBOM",
+      "OWASP",
+      "Vulnerability Assessment and Penetration Testing"
     ],
     expertise: [
       "Full-Stack Development",
-      "Cybersecurity & Bug Bounty",
+      "Cybersecurity & DevSecOps",
       "Cloud Infrastructure & Automation",
       "AI/ML for Security",
       "Threat Detection",
@@ -42,72 +80,92 @@ export const knowledgeBase = {
 
   projects: [
     {
-      name: "AI-Powered Ambulance Traffic System",
-      tech: ["OpenCV", "TensorFlow"],
-      description: "Detects ambulances and adjusts traffic signals automatically"
+      name: "NetMoat – Wi-Fi Security Monitoring Platform with DevSecOps Pipeline",
+      tech: [
+        "Node.js",
+        "Express.js",
+        "React",
+        "TypeScript",
+        "Docker",
+        "Docker Compose",
+        "Nginx",
+        "Prometheus",
+        "Grafana",
+        "GitHub Actions",
+        "Gitleaks",
+        "Semgrep",
+        "Trivy"
+      ],
+      description: "A Wi-Fi security monitoring platform that identifies suspicious and rogue wireless networks, detects potential Evil Twin attacks and provides security monitoring.",
+      features: [
+        "Wi-Fi network scanning",
+        "Rogue access point detection",
+        "Evil Twin detection",
+        "Security classification and alerts",
+        "Prometheus metrics collection",
+        "Grafana dashboards",
+        "Automated CI security scanning",
+        "Container vulnerability scanning"
+      ],
+      github: "https://github.com/SuryaTejaDevi/NetMoat"
     },
     {
-      name: "Tractor Rental Platform",
-      tech: ["Flutter", "Firebase"],
-      description: "End-to-end rental solution with booking, authentication, and real-time tracking"
-    },
-    {
-      name: "CyberRecon Tool",
-      tech: ["Automated recon/dorking"],
-      description: "Automated reconnaissance and dorking tool with reporting for bug bounty hunters"
-    },
-    {
-      name: "Automated Cyber Threat Detection",
-      tech: ["OSSEC", "Isolation Forest ML"],
-      description: "Hybrid system for enterprise threat monitoring"
-    },
-    {
-      name: "Network Performance Benchmarking",
-      tech: ["React.js", "Node.js"],
-      description: "Full-stack project with React.js frontend and Node.js backend"
+      name: "Secure CI/CD Pipeline – DevSecOps Automation",
+      tech: [
+        "Git",
+        "GitHub Actions",
+        "Docker",
+        "Terraform",
+        "Floci",
+        "Gitleaks",
+        "Semgrep",
+        "Trivy",
+        "npm audit",
+        "SBOM",
+        "CI/CD"
+      ],
+      description: "A security-focused CI/CD pipeline integrating automated security testing, container scanning, infrastructure security checks, SBOM generation and deployment automation.",
+      features: [
+        "Automated CI/CD workflows",
+        "Secret detection",
+        "Static application security testing",
+        "Dependency vulnerability scanning",
+        "Docker image vulnerability scanning",
+        "Terraform security validation",
+        "Security gates to block vulnerable builds",
+        "SBOM generation",
+        "Deployment automation using Floci",
+        "Local cloud simulation using Floci"
+      ],
+      github: "https://github.com/SuryaTejaDevi/SecureFlow"
     }
   ],
 
+  projectExperience: [
+    "NetMoat – Wi-Fi Security Monitoring Platform.",
+    "Secure CI/CD Pipeline – DevSecOps Automation."
+  ],
+
   education: {
-    degree: "B.E. in Computer Science",
-    period: "2021–2025",
+    degree: "Bachelor of Technology (B.Tech) in Computer Science and Engineering (Cyber Security)",
+    period: "2022–2026",
     institution: "CMR College of Engineering & Technology",
     continuousLearning: [
-      "Bug Bounty & Pentesting",
-      "Java Full-Stack",
-      "Cloud Security",
-      "AI/ML in Cybersecurity"
+      "DevOps and DevSecOps Engineering",
+      "Linux and System Administration",
+      "Cloud Infrastructure and Automation",
+      "Infrastructure as Code",
+      "CI/CD Pipeline Security",
+      
     ]
   },
 
   certifications: [
-    "AICTE – Palo Alto Networks Cybersecurity Virtual Internship",
-    "Ethical Hacking & Penetration Testing (self-learning)"
+    "Linux Training / Certification – Ashok IT Technologies\n   • Completed Linux training at Ashok IT Technologies.\n   • Gained practical knowledge of Linux commands and system administration.\n   • Learned file and directory management, permissions, users, processes and shell operations.",
+    
   ],
 
-  experience: [
-    {
-      role: "Cybersecurity Intern",
-      company: "AICTE Palo Alto Networks",
-      period: "Jul 2024 – Sep 2024",
-      details: [
-        "Worked with firewalls, IDS/IPS, and security policies",
-        "Threat intelligence",
-        "Cloud security",
-        "Ethical hacking exposure"
-      ]
-    },
-    {
-      role: "Project Work",
-      company: "Independent",
-      period: "2024–2025",
-      details: [
-        "AI-powered security systems",
-        "Full-stack applications",
-        "Development + cybersecurity blend"
-      ]
-    }
-  ],
+  experience: [],
 
   leadership: [
     {
@@ -117,14 +175,20 @@ export const knowledgeBase = {
       description: "Organized and coordinated student activities"
     },
     {
+      role: "GFG Campus Mantri",
+      organization: "GeeksforGeeks, CMRCET",
+      period: "2024–2026",
+      description: "Represented GeeksforGeeks at the campus level; supported technical events and student engagement; encouraged coding practice, DSA learning and competitive programming"
+    },
+    {
       role: "Student Council Member",
-      organization: "CMRCET",
-      period: "2022–Present",
-      description: "Conducted workshops & hackathons with 200+ participants, represented students in academic decision-making"
+      organization: "CMR College of Engineering",
+      period: "2022–2026",
+      description: "Participated in student coordination and campus activities; supported technical workshops and student engagement initiatives; contributed to communication between students and college administration"
     },
     {
       role: "Community Involvement",
-      description: "Active in cybersecurity communities, contributor to security awareness"
+      description: "Participated in cybersecurity awareness initiatives; engaged with bug bounty and open-source communities; continued learning through technical communities and practical security research"
     }
   ],
 
@@ -145,14 +209,14 @@ export const getKnowledgeChunks = () => {
   // Personal info
   chunks.push({
     category: "personal",
-    text: `Name: ${knowledgeBase.personal.name}. Professional identities: ${knowledgeBase.personal.identities.join(", ")}. ${knowledgeBase.personal.summary}`,
-    keywords: ["name", "who", "about", "identity", "professional", "developer", "engineer", "cybersecurity"]
+    text: `Name: ${knowledgeBase.personal.name}. Computer Science graduate focused on DevOps, DevSecOps and Cybersecurity. ${knowledgeBase.personal.summary} Technical interests: ${knowledgeBase.personal.technicalInterests.join(", ")}`,
+    keywords: ["name", "who", "about", "identity", "professional", "developer", "engineer", "cybersecurity", "devops", "devsecops"]
   })
 
   // Skills
   chunks.push({
     category: "skills",
-    text: `Languages: ${knowledgeBase.skills.languages.join(", ")}. Frameworks: ${knowledgeBase.skills.frameworks.join(", ")}. Databases: ${knowledgeBase.skills.databases.join(", ")}. Cybersecurity tools: ${knowledgeBase.skills.cybersecurity.join(", ")}. Expertise: ${knowledgeBase.skills.expertise.join(", ")}`,
+    text: `DevOps: ${knowledgeBase.skills.devops.join(", ")}. DevSecOps and Application Security: ${knowledgeBase.skills.devSecOps.join(", ")}, ${knowledgeBase.skills.cybersecurity.join(", ")}. Cloud and Infrastructure: ${knowledgeBase.skills.cloudInfrastructure.join(", ")}. Monitoring and Observability: ${knowledgeBase.skills.monitoring.join(", ")}. Programming Languages: ${knowledgeBase.skills.languages.join(", ")}. Development Technologies: ${knowledgeBase.skills.frameworks.join(", ")}, ${knowledgeBase.skills.databases.join(", ")}. Expertise: ${knowledgeBase.skills.expertise.join(", ")}`,
     keywords: ["skills", "technologies", "languages", "frameworks", "tools", "expertise", "what can", "proficient"]
   })
 
@@ -160,7 +224,7 @@ export const getKnowledgeChunks = () => {
   knowledgeBase.projects.forEach(project => {
     chunks.push({
       category: "projects",
-      text: `${project.name}: ${project.description}. Technologies: ${Array.isArray(project.tech) ? project.tech.join(", ") : project.tech}`,
+      text: `${project.name}: ${project.description}. Technologies: ${Array.isArray(project.tech) ? project.tech.join(", ") : project.tech}${project.features ? `. Key features: ${project.features.join(", ")}` : ""}${project.github ? `. GitHub: ${project.github}` : ""}`,
       keywords: ["project", "built", "created", "developed", project.name.toLowerCase(), ...project.tech.map(t => t.toLowerCase())]
     })
   })
@@ -175,17 +239,22 @@ export const getKnowledgeChunks = () => {
   // Certifications
   chunks.push({
     category: "certifications",
-    text: `Certifications: ${knowledgeBase.certifications.join(". ")}`,
+    text: `Certifications and training: ${knowledgeBase.certifications.join("\n")}`,
     keywords: ["certification", "certified", "certificate", "award", "achievement"]
   })
 
-  // Experience
+  // Employment and project experience
   knowledgeBase.experience.forEach(exp => {
     chunks.push({
       category: "experience",
       text: `${exp.role} at ${exp.company} (${exp.period}): ${exp.details.join(". ")}`,
       keywords: ["experience", "work", "intern", "job", "career", "professional", exp.role.toLowerCase(), exp.company.toLowerCase()]
     })
+  })
+  chunks.push({
+    category: "experience",
+    text: `Professional Experience: ${knowledgeBase.experience.length ? knowledgeBase.experience.map(exp => `${exp.role} at ${exp.company} (${exp.period})`).join("; ") : "No formal professional employment experience listed."} DevOps and DevSecOps project experience: ${knowledgeBase.projectExperience.join("; ")}`,
+    keywords: ["experience", "work", "job", "career", "professional", "employment", "devops projects", "devsecops projects", ...knowledgeBase.projectExperience.map(project => project.toLowerCase())]
   })
 
   // Leadership

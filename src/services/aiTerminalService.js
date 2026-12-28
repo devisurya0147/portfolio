@@ -202,39 +202,73 @@ const cosineSimilarity = (vecA, vecB) => {
 /**
  * Generate natural language response from knowledge
  */
+const formatProjectDetails = (project, index) => {
+  let response = `${index + 1}. ${project.name}\n   Technologies: ${Array.isArray(project.tech) ? project.tech.join(", ") : project.tech}\n   Description: ${project.description}`
+  if (project.features) {
+    response += `\n   Key features: ${project.features.join("; ")}`
+  }
+  if (project.github) {
+    response += `\n   GitHub: ${project.github}`
+  }
+  return response
+}
+
+const formatAbout = () => `Hi, I'm ${knowledgeBase.personal.name}, a Computer Science graduate focused on DevOps, DevSecOps and Cybersecurity.
+
+${knowledgeBase.personal.summary}
+
+My technical interests include:
+${knowledgeBase.personal.technicalInterests.map(interest => `• ${interest}`).join("\n")}`
+
+const formatSkills = () => `Technical Skills:
+
+A. DevOps:
+• ${knowledgeBase.skills.devops.join(", ")}
+
+B. DevSecOps & Application Security:
+• ${knowledgeBase.skills.devSecOps.join(", ")}, ${knowledgeBase.skills.cybersecurity.join(", ")}
+
+C. Cloud & Infrastructure:
+• ${knowledgeBase.skills.cloudInfrastructure.join(", ")}
+
+D. Monitoring & Observability:
+• ${knowledgeBase.skills.monitoring.join(", ")}
+
+E. Programming Languages:
+• ${knowledgeBase.skills.languages.join(", ")}
+
+F. Development Technologies:
+• ${[...knowledgeBase.skills.frameworks, ...knowledgeBase.skills.databases].join(", ")}
+
+Additional Areas of Interest:
+• ${knowledgeBase.skills.expertise.join(", ")}`
+
+const formatExperience = () => {
+  const employment = knowledgeBase.experience.length
+    ? knowledgeBase.experience.map(exp => `${exp.role} – ${exp.company} (${exp.period})\n${exp.details.map(detail => `• ${detail}`).join("\n")}`).join("\n\n")
+    : "No formal professional employment experience listed."
+  return `Professional Experience:\n\n${employment}\n\nDevOps & DevSecOps Projects:\n${knowledgeBase.projectExperience.map(project => `• ${project}`).join("\n")}`
+}
+
+const formatCertifications = () => `Certifications:\n\n${knowledgeBase.certifications.map(cert => `🏆 ${cert}`).join("\n")}`
+
 const generateResponse = (question, matchedChunks) => {
   const questionLower = question.toLowerCase()
   const category = matchedChunks[0]?.category || 'general'
   
   // Personal/About questions
   if (category === 'personal' || questionLower.includes('who') || questionLower.includes('about') || questionLower.includes('introduce')) {
-    return `Hi, I'm ${knowledgeBase.personal.name}, a ${knowledgeBase.personal.identities[0]} and ${knowledgeBase.personal.identities[1]}. ${knowledgeBase.personal.summary}`
+    return formatAbout()
   }
   
   // Skills questions
   if (category === 'skills' || questionLower.includes('skill') || questionLower.includes('technology') || questionLower.includes('what can')) {
-    return `Technical Skills:
-
-Languages: ${knowledgeBase.skills.languages.join(", ")}
-
-Frameworks & Technologies: ${knowledgeBase.skills.frameworks.join(", ")}
-
-Databases: ${knowledgeBase.skills.databases.join(", ")}
-
-Cybersecurity Tools: ${knowledgeBase.skills.cybersecurity.join(", ")}
-
-Expertise Areas: ${knowledgeBase.skills.expertise.join(", ")}`
+    return formatSkills()
   }
   
   // Projects questions
   if (category === 'projects' || questionLower.includes('project') || questionLower.includes('built') || questionLower.includes('created')) {
-    let response = `Recent Projects:\n\n`
-    knowledgeBase.projects.forEach((project, idx) => {
-      response += `${idx + 1}. ${project.name}\n`
-      response += `   Technologies: ${Array.isArray(project.tech) ? project.tech.join(", ") : project.tech}\n`
-      response += `   Description: ${project.description}\n\n`
-    })
-    return response.trim()
+    return `Recent Projects:\n\n${knowledgeBase.projects.map(formatProjectDetails).join("\n\n")}`
   }
   
   // Education questions
@@ -250,20 +284,12 @@ ${knowledgeBase.education.continuousLearning.map(item => `   • ${item}`).join(
   
   // Experience questions
   if (category === 'experience' || questionLower.includes('experience') || questionLower.includes('work') || questionLower.includes('intern')) {
-    let response = `Professional Experience:\n\n`
-    knowledgeBase.experience.forEach(exp => {
-      response += `${exp.role} – ${exp.company} (${exp.period})\n`
-      exp.details.forEach(detail => {
-        response += `   • ${detail}\n`
-      })
-      response += `\n`
-    })
-    return response.trim()
+    return formatExperience()
   }
   
   // Certifications questions
   if (category === 'certifications' || questionLower.includes('certification') || questionLower.includes('certified')) {
-    return `Certifications:\n\n${knowledgeBase.certifications.map(cert => `🏆 ${cert}`).join('\n')}`
+    return formatCertifications()
   }
   
   // Leadership questions
@@ -306,10 +332,13 @@ export const isWithinScope = (question) => {
     'skill', 'project', 'experience', 'education', 'contact',
     'certification', 'leadership', 'about', 'who', 'what',
     'cybersecurity', 'developer', 'engineer', 'bug bounty',
+    'devops', 'devsecops', 'linux', 'bash', 'docker', 'github actions',
+    'terraform', 'jenkins', 'ansible', 'floci', 'prometheus', 'grafana',
+    'gitleaks', 'semgrep', 'trivy', 'sbom', 'container security', 'application security',
     'java', 'javascript', 'python', 'react', 'node',
     'firebase', 'mysql', 'mongodb', 'burp', 'nmap',
-    'ambulance', 'tractor', 'cyberrecon', 'threat detection',
-    'cmrcet', 'palo alto', 'intern', 'workshop', 'hackathon',
+    'cyberrecon', 'threat detection',
+    'cmrcet', 'intern', 'workshop', 'hackathon',
     'tell me', 'show me', 'can you tell', 'do you know',
     'what can', 'how can', 'where did', 'when did'
   ]
@@ -348,37 +377,22 @@ const generateCustomTwistedResponse = (question) => {
     // Generate custom responses based on detected category
     switch(category) {
       case 'projects':
+        const projectDetails = knowledgeBase.projects.map(formatProjectDetails).join('\n\n')
         const projectResponses = [
-          `Ah, curious about my work! I've built ${knowledgeBase.projects.length} projects:\n\n${knowledgeBase.projects.map((p, i) => `${i + 1}. ${p.name}\n   Built with: ${Array.isArray(p.tech) ? p.tech.join(', ') : p.tech}\n   ${p.description}`).join('\n\n')}`,
-          `Great question! My projects include ${knowledgeBase.projects[0].name} (using ${Array.isArray(knowledgeBase.projects[0].tech) ? knowledgeBase.projects[0].tech.join(' and ') : knowledgeBase.projects[0].tech}) and ${knowledgeBase.projects[1].name}. Each showcases different aspects of my development and security skills.`,
-          `I've worked on several projects: ${knowledgeBase.projects.map(p => p.name).join(', ')}. The ${knowledgeBase.projects[0].name} demonstrates my AI/ML skills, while ${knowledgeBase.projects[1].name} shows my full-stack capabilities.`
+          `Ah, curious about my work! I've built ${knowledgeBase.projects.length} projects:\n\n${projectDetails}`,
+          `Great question! My projects showcase different aspects of my development and security skills:\n\n${projectDetails}`,
+          `I've worked on several projects:\n\n${projectDetails}`
         ]
         return projectResponses[Math.floor(Math.random() * projectResponses.length)]
         
       case 'skills':
-        const skillResponses = [
-          `I work with ${knowledgeBase.skills.languages.join(', ')}, and frameworks like ${knowledgeBase.skills.frameworks.join(', ')}. For databases, I use ${knowledgeBase.skills.databases.join(', ')}. My cybersecurity toolkit includes ${knowledgeBase.skills.cybersecurity.slice(0, 4).join(', ')}.`,
-          `My technical skills span ${knowledgeBase.skills.languages.join(', ')}, with expertise in ${knowledgeBase.skills.frameworks.join(' and ')}. I'm also proficient in security tools like ${knowledgeBase.skills.cybersecurity[0]}, ${knowledgeBase.skills.cybersecurity[1]}, and ${knowledgeBase.skills.cybersecurity[2]}.`,
-          `I code in ${knowledgeBase.skills.languages.join(', ')}, build with ${knowledgeBase.skills.frameworks.join(', ')}, and secure systems using ${knowledgeBase.skills.cybersecurity.slice(0, 3).join(', ')}. My expertise areas include ${knowledgeBase.skills.expertise.slice(0, 3).join(', ')}.`
-        ]
-        return skillResponses[Math.floor(Math.random() * skillResponses.length)]
+        return formatSkills()
         
       case 'experience':
-        const exp = knowledgeBase.experience[0]
-        const expResponses = [
-          `I worked as a ${exp.role} at ${exp.company} (${exp.period}). During this time, I ${exp.details[0].toLowerCase()}, ${exp.details[1] ? exp.details[1].toLowerCase() : 'and gained hands-on security experience'}. This role gave me practical exposure to enterprise security.`,
-          `My professional experience includes a ${exp.role} position at ${exp.company}. I ${exp.details[0].toLowerCase()} and learned about ${exp.details.slice(1, 3).map(d => d.toLowerCase()).join(' and ')}.`,
-          `I interned at ${exp.company} as a ${exp.role}, where I ${exp.details[0].toLowerCase()}. This experience helped me understand ${exp.details[1] ? exp.details[1].toLowerCase() : 'real-world security challenges'}.`
-        ]
-        return expResponses[Math.floor(Math.random() * expResponses.length)]
+        return formatExperience()
         
       case 'education':
-        const eduResponses = [
-          `I'm pursuing a ${knowledgeBase.education.degree} (${knowledgeBase.education.period}) at ${knowledgeBase.education.institution}. I'm continuously learning about ${knowledgeBase.education.continuousLearning.join(', ')}.`,
-          `Currently studying ${knowledgeBase.education.degree} at ${knowledgeBase.education.institution}. My learning focuses on ${knowledgeBase.education.continuousLearning[0]}, ${knowledgeBase.education.continuousLearning[1]}, and ${knowledgeBase.education.continuousLearning[2]}.`,
-          `I'm working towards my ${knowledgeBase.education.degree} while actively learning ${knowledgeBase.education.continuousLearning.join(', ')}. My education combines formal coursework with hands-on security practice.`
-        ]
-        return eduResponses[Math.floor(Math.random() * eduResponses.length)]
+        return generateResponse(question, topMatches)
         
       case 'contact':
         const contactResponses = [
@@ -389,29 +403,13 @@ const generateCustomTwistedResponse = (question) => {
         return contactResponses[Math.floor(Math.random() * contactResponses.length)]
         
       case 'certifications':
-        const certResponses = [
-          `I hold certifications including ${knowledgeBase.certifications[0]} and ${knowledgeBase.certifications[1]}. These validate my expertise in cybersecurity and ethical hacking.`,
-          `My certifications include ${knowledgeBase.certifications.join(' and ')}. These demonstrate my commitment to continuous learning in cybersecurity.`,
-          `I'm certified in ${knowledgeBase.certifications[0]} and have completed ${knowledgeBase.certifications[1]}. These credentials reflect my dedication to security best practices.`
-        ]
-        return certResponses[Math.floor(Math.random() * certResponses.length)]
+        return formatCertifications()
         
       case 'leadership':
-        const lead = knowledgeBase.leadership[0]
-        const leadResponses = [
-          `I serve as ${lead.role} at ${lead.organization} (${lead.period}). I ${lead.description.toLowerCase()}. I'm also a ${knowledgeBase.leadership[1].role} at ${knowledgeBase.leadership[1].organization}, where I ${knowledgeBase.leadership[1].description.toLowerCase()}.`,
-          `My leadership roles include ${lead.role} and ${knowledgeBase.leadership[1].role}. I've ${lead.description.toLowerCase()} and ${knowledgeBase.leadership[1].description.toLowerCase()}.`,
-          `I'm actively involved as ${lead.role} and ${knowledgeBase.leadership[1].role}. These roles allow me to ${lead.description.toLowerCase()} and contribute to the tech community.`
-        ]
-        return leadResponses[Math.floor(Math.random() * leadResponses.length)]
+        return generateResponse(question, topMatches)
         
       case 'personal':
-        const personalResponses = [
-          `I'm ${knowledgeBase.personal.name}, a ${knowledgeBase.personal.identities[0]} and ${knowledgeBase.personal.identities[1]}. ${knowledgeBase.personal.summary}`,
-          `Hi! I'm ${knowledgeBase.personal.name}. I work as a ${knowledgeBase.personal.identities[0]} with a passion for ${knowledgeBase.personal.identities[2]}. ${knowledgeBase.personal.summary}`,
-          `${knowledgeBase.personal.name} here! I'm a ${knowledgeBase.personal.identities[0]} specializing in ${knowledgeBase.skills.expertise[0]} and ${knowledgeBase.skills.expertise[1]}. ${knowledgeBase.personal.summary}`
-        ]
-        return personalResponses[Math.floor(Math.random() * personalResponses.length)]
+        return formatAbout()
         
       default:
         // Use the matched chunk but format it nicely
